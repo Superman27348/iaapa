@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IAAPA — Redesign Concept</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css" />
+<style>
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-soft: #f3f6fb;
+    --color-bg-tint: #eef7fb;
+    --color-navy: #0c2d4d;
+    --color-blue: #0784c1;
+    --color-orange: #f05123;
+    --color-pink: #c62d91;
+    --color-green: #40ae49;
+    --color-text: #1a1a1a;
+    --color-text-secondary: #5b6470;
+    --color-text-tertiary: #94a0ab;
+    --border: rgba(12,45,77,0.1);
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--color-navy);
+  }
+  .logo span { color: var(--color-orange); }
+  nav { display: flex; gap: 22px; font-size: 14px; color: var(--color-text-secondary); flex-wrap: wrap; }
+  nav a { color: inherit; text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--color-navy); }
+  .header-actions { display: flex; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    border: 1.5px solid var(--color-navy);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    color: var(--color-navy);
+    display: inline-block;
+  }
+  .btn:hover { background: var(--color-bg-soft); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--color-orange);
+    color: #fff;
+    border: 1.5px solid var(--color-orange);
+  }
+  .btn-primary:hover { background: #d8431a; border-color: #d8431a; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    border-radius: var(--radius-lg);
+    margin: 24px 0;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--color-navy) 0%, #14497a 60%, var(--color-blue) 100%);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    mix-blend-mode: luminosity;
+  }
+  .hero-content {
+    position: relative;
+    padding: 56px 48px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    max-width: 520px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: var(--color-orange);
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: 36px; font-weight: 800; margin: 0; line-height: 1.2; }
+  .hero p { font-size: 16px; color: #dce8f5; margin: 0; }
+  .hero-buttons { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .hero .btn { border-color: #fff; color: #fff; background: rgba(255,255,255,0.08); }
+  .hero .btn:hover { background: rgba(255,255,255,0.18); }
+  .hero .btn-primary { background: var(--color-orange); border-color: var(--color-orange); color: #fff; }
+
+  h2 { font-size: 22px; font-weight: 800; margin: 0 0 4px; color: var(--color-navy); }
+  .section-sub { font-size: 14px; color: var(--color-text-secondary); margin: 0 0 18px; }
+
+  section { margin-bottom: 48px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+
+  /* Expo cards */
+  .expo-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 150px;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    background: var(--color-navy);
+  }
+  .expo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .expo-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12,45,77,0.1) 0%, rgba(12,45,77,0.85) 100%);
+  }
+  .expo-card .content { position: relative; padding: 14px; }
+  .expo-card .title { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
+  .expo-card .date { font-size: 12px; color: #cfe2f5; margin: 0 0 4px; }
+  .expo-card .tag {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+    background: var(--color-orange); color: #fff; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  /* Resource cards */
+  .resource-card {
+    border-radius: var(--radius-lg);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    color: #fff;
+  }
+  .resource-card:hover { transform: translateY(-2px); }
+  .resource-card i { font-size: 28px; }
+  .resource-card p { font-size: 14px; font-weight: 700; margin: 10px 0 0; }
+  .resource-card.c1 { background: var(--color-blue); }
+  .resource-card.c2 { background: var(--color-green); }
+  .resource-card.c3 { background: var(--color-pink); }
+  .resource-card.c4 { background: var(--color-orange); }
+  .resource-card.c5 { background: var(--color-navy); }
+
+  /* News cards */
+  .news-card {
+    background: var(--color-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .news-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .news-card .body { padding: 14px; }
+  .news-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--color-blue); background: var(--color-bg-tint); padding: 3px 10px; border-radius: 999px; text-transform: uppercase;
+  }
+  .news-card .headline { font-size: 14px; font-weight: 700; margin: 8px 0 4px; color: var(--color-text); }
+  .news-card .date { font-size: 12px; color: var(--color-text-tertiary); margin: 0; }
+
+  /* Constituency cards */
+  .const-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 110px;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    cursor: pointer;
+  }
+  .const-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .const-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(12,45,77,0.05) 0%, rgba(12,45,77,0.8) 100%);
+  }
+  .const-card span { position: relative; padding: 12px; font-size: 13px; font-weight: 700; }
+
+  /* Newsletter */
+  .newsletter {
+    background: linear-gradient(135deg, var(--color-navy), var(--color-blue));
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: #fff;
+  }
+  .newsletter h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .newsletter p { font-size: 13px; color: #cfe2f5; margin: 0; }
+  .newsletter form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .newsletter input[type="email"] {
+    width: 220px;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 14px;
+  }
+  .newsletter .btn-primary { background: var(--color-orange); border-color: var(--color-orange); }
+
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 24px 0;
+    font-size: 13px;
+    color: var(--color-text-tertiary);
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    nav { display: none; }
+    .hero-content { padding: 36px 24px; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">IAAPA<span>.</span></div>
+    <nav>
+      <a href="#">Expos & Events</a>
+      <a href="#">News & Funworld</a>
+      <a href="#">Education</a>
+      <a href="#">Safety</a>
+      <a href="#">Advocacy</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="btn">Sign in</a>
+      <a href="#" class="btn btn-primary">Become a member</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1560089168-6516081d72f2?w=1400&q=80" alt="" />
+    <div class="hero-content">
+      <span class="badge">Global attractions community</span>
+      <h1>Join the fun business</h1>
+      <p>We connect the diverse, dynamic attractions industry — growing our people, companies, and industry, together, around the world.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Become a member</a>
+        <a href="#" class="btn">Member benefits</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Upcoming expos</h2>
+    <p class="section-sub">The world's premier events for the attractions industry.</p>
+    <div class="grid">
+      <div class="expo-card">
+        <img src="https://images.unsplash.com/photo-1604754742629-3e5728249d73?w=600&q=80" alt="" />
+        <div class="overlay"></div>
+        <div class="content">
+          <p class="title">IAAPA Expo</p>
+          <p class="date">Nov 16-20, 2026 — Orlando, FL</p>
+          <span class="tag">Premier event</span>
+        </div>
+      </div>
+      <div class="expo-card">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&q=80" alt="" />
+        <div class="overlay"></div>
+        <div class="content">
+          <p class="title">Expo Asia</p>
+          <p class="date">Jun 9-12, 2026 — Hong Kong</p>
+          <span class="tag">Register now</span>
+        </div>
+      </div>
+      <div class="expo-card">
+        <img src="https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?w=600&q=80" alt="" />
+        <div class="overlay"></div>
+        <div class="content">
+          <p class="title">Expo Europe</p>
+          <p class="date">Sep 21-25, 2026 — London, UK</p>
+          <span class="tag">Premier in Europe</span>
+        </div>
+      </div>
+      <div class="expo-card">
+        <img src="https://images.unsplash.com/photo-1521336575822-6da63fb45455?w=600&q=80" alt="" />
+        <div class="overlay"></div>
+        <div class="content">
+          <p class="title">Expo Middle East</p>
+          <p class="date">Apr 12-15, 2027 — Abu Dhabi</p>
+          <span class="tag">Register now</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Member resources</h2>
+    <p class="section-sub">Everything you need to grow, connect, and stay safe.</p>
+    <div class="grid">
+      <div class="resource-card c1"><i class="ti ti-book" aria-hidden="true"></i><p>Education</p></div>
+      <div class="resource-card c2"><i class="ti ti-shield-check" aria-hidden="true"></i><p>Safety & security</p></div>
+      <div class="resource-card c3"><i class="ti ti-chart-bar" aria-hidden="true"></i><p>Research</p></div>
+      <div class="resource-card c4"><i class="ti ti-users" aria-hidden="true"></i><p>Communities</p></div>
+      <div class="resource-card c5"><i class="ti ti-news" aria-hidden="true"></i><p>Funworld magazine</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Latest news & features</h2>
+    <p class="section-sub">Stories from across the global attractions industry.</p>
+    <div class="grid">
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1542317854-90d2dd61e3a9?w=500&q=80" alt="" />
+        <div class="body">
+          <span class="news-tag">Funworld</span>
+          <p class="headline">Turning sustainability into action</p>
+          <p class="date">June 5, 2026</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1606924842584-3e7d3a5f5b8d?w=500&q=80" alt="" />
+        <div class="body">
+          <span class="news-tag">Press release</span>
+          <p class="headline">Expo Europe returns to London with record show floor</p>
+          <p class="date">May 20, 2026</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&q=80" alt="" />
+        <div class="body">
+          <span class="news-tag">Article</span>
+          <p class="headline">Indoor go-kart experiences level up at RPM Raceway</p>
+          <p class="date">May 18, 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Explore the attractions industry</h2>
+    <p class="section-sub">Whatever your corner of the industry, there's a community for you.</p>
+    <div class="grid">
+      <div class="const-card">
+        <img src="https://images.unsplash.com/photo-1513889961551-628c1e5e2ee9?w=400&q=80" alt="" />
+        <div class="overlay"></div>
+        <span>Amusement parks</span>
+      </div>
+      <div class="const-card">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80" alt="" />
+        <div class="overlay"></div>
+        <span>Zoos & aquariums</span>
+      </div>
+      <div class="const-card">
+        <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400&q=80" alt="" />
+        <div class="overlay"></div>
+        <span>Family entertainment</span>
+      </div>
+      <div class="const-card">
+        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&q=80" alt="" />
+        <div class="overlay"></div>
+        <span>Water parks & resorts</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="newsletter">
+      <div>
+        <h3>Stay connected with IAAPA</h3>
+        <p>News, events, and industry insights from around the world.</p>
+      </div>
+      <form>
+        <input type="email" placeholder="Email address" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 International Association of Amusement Parks and Attractions — Redesign concept
+  </footer>
+
+</div>
+
+</body>
+</html>
